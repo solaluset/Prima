@@ -6,8 +6,8 @@ from discord.ext import commands
 from modules import ffmpeg
 from modules.i18n import t
 
-# max size 10 MiB
-MAX_FILE_SIZE = 10 * 1024**2
+# max size 20 MiB
+MAX_FILE_SIZE = 20 * 1024**2
 
 
 @commands.hybrid_command()
