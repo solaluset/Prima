@@ -183,7 +183,12 @@ class PrimaBot(commands.Bot):
 
         ctx = await self.get_context(message, cls=PrimaContext)
         perms = ctx.channel.permissions_for(ctx.me)
-        if perms.send_messages:
+        can_send_messages = (
+            perms.send_messages_in_threads
+            if isinstance(ctx.channel, discord.Thread)
+            else perms.send_messages
+        )
+        if can_send_messages:
             add_zipper = False
             await self.invoke(ctx)
         else:
@@ -191,7 +196,7 @@ class PrimaBot(commands.Bot):
 
         pinged = regexps.PING.fullmatch(message.content)
         if pinged and pinged.group("id") == str(self.user.id):
-            if perms.send_messages:
+            if can_send_messages:
                 await message.channel.send(
                     await self.get_prefixes_string(message.guild)
                     + "\n"
