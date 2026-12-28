@@ -7,7 +7,7 @@ SQLAlchemy[asyncio]==2.1.10
 asyncpg==0.32.0
 ring==0.10.1
 # aliases
-regex==2026.12.19
+regex==2026.12.23
 # translations
 i18nice[YAML]==0.16.0
 # for conversions with ffmpeg
